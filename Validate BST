@@ -1,0 +1,53 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+class triplet{
+    public:
+    long long mx;
+    long long mn;
+    bool isBst;
+};
+//Method 2:
+    triplet solve(TreeNode* root){
+        if(root==NULL)return{LLONG_MIN,LLONG_MAX,true};
+
+        triplet left = solve(root ->left);
+        triplet right = solve(root ->right);
+        long long val = root->val;
+        long long mx = max(val,max(left.mx,right.mx));
+        long long mn = min(val,min(left.mn,right.mn));
+        bool isBst = root->val > left.mx && root->val <right.mn && left.isBst && right.isBst;
+        return {mx,mn,isBst};
+    }
+    bool isValidBST(TreeNode* root) {
+        return solve(root).isBst;
+    }
+
+
+// Method 1:
+// void dfs(TreeNode* root,vector<int>& ans){
+//         if(root == NULL)return;
+
+//         dfs(root->left,ans);
+//         ans.push_back(root->val);
+//         dfs(root->right,ans);
+//     }
+//     bool isValidBST(TreeNode* root) {
+//         vector<int>ans;
+//         dfs(root,ans);
+//         for(int i=0;i<ans.size()-1;i++){
+//             if(ans[i+1]<=ans[i])return false;
+//         }
+//         return true;
+//     }
+};
